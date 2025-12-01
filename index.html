@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vale bolo de pote da vovó</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg1: #2b1510;
+      --bg2: #5a331f;
+      --bg3: #3c2317;
+      --cream: #f8e0c2;
+      --choco: #3a1c0f;
+      --pink: #ff9fbf;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Fredoka", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #7a4b2b 0, #2b1510 50%, #1a0b05 100%);
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    /* Fundo com “calda de chocolate” */
+    .choco-drip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,0,0,0.35) 0, transparent 52%),
+        radial-gradient(circle at 60% 0, rgba(0,0,0,0.35) 0, transparent 52%),
+        radial-gradient(circle at 90% 30%, rgba(0,0,0,0.4) 0, transparent 55%),
+        linear-gradient(to bottom, #5a331f 0, #3a1c0f 40%, transparent 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sprinkles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sprinkle {
+      position: absolute;
+      width: 12px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--cream);
+      opacity: 0.9;
+      transform-origin: center;
+      animation: fall 9s linear infinite;
+    }
+
+    .sprinkle:nth-child(3n)   { background: #ffe0f0; }
+    .sprinkle:nth-child(3n+1) { background: #ffd18a; }
+    .sprinkle:nth-child(3n+2) { background: #f2b3ff; }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(var(--x), -10vh, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(var(--x-end), 110vh, 0) rotate(380deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(460px, 92vw);
+      padding: 28px 22px 26px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top, #6b3a22 0, #2b1510 60%);
+      box-shadow:
+        0 0 0 2px rgba(0, 0, 0, 0.25),
+        0 26px 60px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      border: 2px solid rgba(248, 224, 194, 0.12);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .tag-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 10px rgba(255, 159, 191, 0.9);
+    }
+
+    .cupcake {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      40%      { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.4vw, 2.4rem);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    h1 .vale {
+      font-weight: 600;
+      font-size: 0.9em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffd9f0;
+    }
+
+    h1 .bolo {
+      font-weight: 700;
+      font-size: 1.2em;
+      color: #ffdfb0;
+      text-shadow: 0 0 14px rgba(0, 0, 0, 0.7);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+
+    .subtitle strong {
+      color: #ffe7c2;
+    }
+
+    .ticket {
+      margin: 0 auto 16px;
+      padding: 10px 14px;
+      max-width: 340px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(250, 220, 190, 0.16), rgba(255, 255, 255, 0.02));
+      border: 1px dashed rgba(248, 224, 194, 0.7);
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticket::before,
+    .ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a0b05 0, #1a0b05 55%, transparent 56%);
+      transform: translateY(-50%);
+    }
+
+    .ticket::before {
+      left: -10px;
+    }
+
+    .ticket::after {
+      right: -10px;
+    }
+
+    .ticket-line {
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+
+    .ticket-main {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .ticket-main span {
+      color: #ffd28a;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .hint strong {
+      color: #ffbdd7;
+    }
+
+    .btn-row {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: default;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: radial-gradient(circle at top, #ffb7d3 0, #c44b6f 50%, #6a122b 100%);
+      color: #1a0208;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 221, 239, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .button::before {
+      content: "🍰";
+      font-size: 1.1rem;
+    }
+
+    .obs {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px 22px;
+        border-radius: 24px;
+      }
+      .cupcake {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="choco-drip"></div>
+  <div class="sprinkles">
+    <!-- Vários granulados de chocolate / confeitos -->
+    <div class="sprinkle" style="--x: 5vw; --x-end: 10vw; animation-duration: 10s; animation-delay: -1s;"></div>
+    <div class="sprinkle" style="--x: 20vw; --x-end: 16vw; animation-duration: 11s; animation-delay: -3s;"></div>
+    <div class="sprinkle" style="--x: 35vw; --x-end: 30vw; animation-duration: 9s; animation-delay: -5s;"></div>
+    <div class="sprinkle" style="--x: 50vw; --x-end: 55vw; animation-duration: 8s; animation-delay: -2s;"></div>
+    <div class="sprinkle" style="--x: 65vw; --x-end: 60vw; animation-duration: 12s; animation-delay: -4s;"></div>
+    <div class="sprinkle" style="--x: 80vw; --x-end: 78vw; animation-duration: 10s; animation-delay: -6s;"></div>
+    <div class="sprinkle" style="--x: 92vw; --x-end: 88vw; animation-duration: 9.5s; animation-delay: -7s;"></div>
+    <div class="sprinkle" style="--x: 15vw; --x-end: 12vw; animation-duration: 13s; animation-delay: -8s;"></div>
+    <div class="sprinkle" style="--x: 42vw; --x-end: 48vw; animation-duration: 11.5s; animation-delay: -9s;"></div>
+    <div class="sprinkle" style="--x: 72vw; --x-end: 70vw; animation-duration: 10.5s; animation-delay: -10s;"></div>
+  </div>
+
+  <main class="card">
+    <div class="tag">
+      <span class="tag-dot"></span>
+      <span>recompensa oficial do afeto</span>
+    </div>
+
+    <div class="cupcake">🧁</div>
+
+    <h1>
+      <span class="vale">vale</span>
+      <span class="bolo">bolo de pote da vovó</span>
+    </h1>
+
+    <p class="subtitle">
+      Para ser usado em <strong>dias difíceis, vitórias gigantes</strong>
+      ou simplesmente quando o coração pedir um docinho.
+    </p>
+
+    <div class="ticket">
+      <div class="ticket-line">cupom de afeto ilimitado</div>
+      <div class="ticket-main">
+        direito a <span>1 (um) bolo de pote bem chocolatudo</span><br />
+        + conversa boa + colo de vovó.
+      </div>
+    </div>
+
+    <p class="hint">
+      Como usar: mostre esta tela para quem te prometeu o vale e diga com calma:
+      <strong>"eu vim cobrar meu bolo de pote"</strong>. 💅
+    </p>
+
+    <div class="btn-row">
+      <div class="button">validade: sempre que você precisar</div>
+  </main>
+</body>
+</html>
